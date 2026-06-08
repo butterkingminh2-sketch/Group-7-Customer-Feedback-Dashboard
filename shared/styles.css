@@ -4,6 +4,7 @@
   --coffee-light: #f5d79e;
   --cream: #fdf6ec;
   --border: #e8c99a;
+  --star-inactive: #d1b48c;
 }
 
 * {
@@ -55,7 +56,7 @@ body {
 }
 
 .star {
-  color: #d1b48c;
+  color: var(--star-inactive);
   transition: color 0.1s;
 }
 
@@ -66,7 +67,6 @@ body {
 /* Admin two-column layout */
 .admin-layout {
   display: flex;
-  gap: 0;
   min-height: calc(100vh - 52px);
 }
 
