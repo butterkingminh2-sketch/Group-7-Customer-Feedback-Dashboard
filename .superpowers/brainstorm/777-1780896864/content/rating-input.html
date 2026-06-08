@@ -1,0 +1,33 @@
+<h2>How should customers enter their rating?</h2>
+<p class="subtitle">The rating input appears on the /submit feedback form. Pick the style that feels most natural.</p>
+
+<div class="cards">
+  <div class="card" data-choice="stars" onclick="toggleSelect(this)">
+    <div class="card-image" style="background: #fdf6ec; border: 2px solid #e8c99a; height: 120px; border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;">
+      <div style="font-size: 2rem; letter-spacing: 4px;">★★★★☆</div>
+      <div style="font-size: 0.8rem; color: #7c3f1e; font-weight: 600;">Click a star to rate</div>
+    </div>
+    <div class="card-body">
+      <h3>A — Clickable Star Widget</h3>
+      <p>Interactive stars that highlight on hover and click. Familiar, friendly, and widely used on review platforms. Works great on mobile too.</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="radio" onclick="toggleSelect(this)">
+    <div class="card-image" style="background: #fdf6ec; border: 2px solid #e8c99a; height: 120px; border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 0 24px;">
+      <div style="display:flex; gap:12px; align-items:center;">
+        <label style="display:flex;align-items:center;gap:4px;font-size:0.85rem;color:#7c3f1e;cursor:pointer;"><input type="radio" name="r" style="accent-color:#c8793a"> 1 ⭐</label>
+        <label style="display:flex;align-items:center;gap:4px;font-size:0.85rem;color:#7c3f1e;cursor:pointer;"><input type="radio" name="r" style="accent-color:#c8793a"> 2 ⭐</label>
+        <label style="display:flex;align-items:center;gap:4px;font-size:0.85rem;color:#7c3f1e;cursor:pointer;"><input type="radio" name="r" checked style="accent-color:#c8793a"> 3 ⭐</label>
+      </div>
+      <div style="display:flex; gap:12px; align-items:center;">
+        <label style="display:flex;align-items:center;gap:4px;font-size:0.85rem;color:#7c3f1e;cursor:pointer;"><input type="radio" name="r" style="accent-color:#c8793a"> 4 ⭐</label>
+        <label style="display:flex;align-items:center;gap:4px;font-size:0.85rem;color:#7c3f1e;cursor:pointer;"><input type="radio" name="r" style="accent-color:#c8793a"> 5 ⭐</label>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>B — Radio Buttons with Labels</h3>
+      <p>Simple 1–5 radio buttons. Very clear and accessible. Labels remove ambiguity about what each number means. Easy to implement and style.</p>
+    </div>
+  </div>
+</div>
