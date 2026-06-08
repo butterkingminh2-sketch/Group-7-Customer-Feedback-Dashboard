@@ -9,8 +9,68 @@
 </head>
 <body>
   <div id="nav"></div>
-  <main class="max-w-lg mx-auto mt-10 px-4">
-    <h1 class="text-2xl font-bold mb-6" style="color: var(--coffee-dark);">Gửi Phản Hồi</h1>
+  <main class="max-w-lg mx-auto mt-10 px-4 pb-16">
+    <div class="bg-white rounded-2xl shadow-md p-8 border" style="border-color: var(--border);">
+      <h1 class="text-2xl font-bold mb-6 text-center" style="color: var(--coffee-dark);">
+        ☕ Gửi Phản Hồi
+      </h1>
+
+      <!-- Success banner (hidden by default) -->
+      <div id="success-banner" class="hidden mb-4 p-3 rounded-lg bg-green-100 text-green-800 text-center font-medium">
+        Cảm ơn bạn đã gửi phản hồi! ☕
+      </div>
+
+      <form id="feedback-form" novalidate>
+        <!-- Name -->
+        <div class="mb-4">
+          <label class="block text-sm font-semibold mb-1" style="color: var(--coffee-dark);">Họ và tên</label>
+          <input id="input-name" type="text" placeholder="Họ và tên (không bắt buộc)"
+            class="w-full border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2"
+            style="border-color: var(--border); focus:ring-color: var(--coffee-mid);">
+        </div>
+
+        <!-- Location -->
+        <div class="mb-4">
+          <label class="block text-sm font-semibold mb-1" style="color: var(--coffee-dark);">Địa điểm <span class="text-red-500">*</span></label>
+          <select id="input-location"
+            class="w-full border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2"
+            style="border-color: var(--border);">
+            <option value="District 1">District 1</option>
+            <option value="District 3">District 3</option>
+            <option value="Thao Dien">Thao Dien</option>
+          </select>
+        </div>
+
+        <!-- Rating -->
+        <div class="mb-4">
+          <label class="block text-sm font-semibold mb-1" style="color: var(--coffee-dark);">Đánh giá <span class="text-red-500">*</span></label>
+          <div class="stars" id="star-widget">
+            <span class="star" data-value="1">★</span>
+            <span class="star" data-value="2">★</span>
+            <span class="star" data-value="3">★</span>
+            <span class="star" data-value="4">★</span>
+            <span class="star" data-value="5">★</span>
+          </div>
+          <p id="error-rating" class="hidden mt-1 text-xs text-red-600">Vui lòng chọn số sao.</p>
+        </div>
+
+        <!-- Comment -->
+        <div class="mb-6">
+          <label class="block text-sm font-semibold mb-1" style="color: var(--coffee-dark);">Ý kiến <span class="text-red-500">*</span></label>
+          <textarea id="input-comment" rows="4" placeholder="Ý kiến của bạn..."
+            class="w-full border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 resize-none"
+            style="border-color: var(--border);"></textarea>
+          <p id="error-comment" class="hidden mt-1 text-xs text-red-600">Vui lòng nhập ý kiến của bạn.</p>
+        </div>
+
+        <!-- Submit -->
+        <button type="submit"
+          class="w-full py-3 rounded-lg text-white font-semibold text-sm transition-opacity hover:opacity-90"
+          style="background-color: var(--coffee-mid);">
+          Gửi phản hồi
+        </button>
+      </form>
+    </div>
   </main>
   <script src="../shared/app.js"></script>
   <script>
