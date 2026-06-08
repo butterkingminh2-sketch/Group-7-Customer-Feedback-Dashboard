@@ -127,3 +127,103 @@ function initSubmit() {
     setTimeout(function() { banner.classList.add('hidden'); }, 3000);
   });
 }
+
+function getFilteredEntries() {
+  var entries = getEntries();
+  var loc     = document.getElementById('filter-location').value;
+  var minRat  = parseInt(document.getElementById('filter-rating').value) || 1;
+  var fromVal = document.getElementById('filter-from').value;
+  var toVal   = document.getElementById('filter-to').value;
+
+  var fromDate = fromVal ? new Date(fromVal) : null;
+  var toDate   = toVal   ? new Date(toVal)   : null;
+  if (toDate) toDate.setHours(23, 59, 59, 999);
+
+  return entries.filter(function(e) {
+    if (loc && e.location !== loc) return false;
+    if (e.rating < minRat) return false;
+    if (fromDate && new Date(e.timestamp) < fromDate) return false;
+    if (toDate   && new Date(e.timestamp) > toDate)   return false;
+    return true;
+  });
+}
+
+function sentimentClass(rating) {
+  if (rating <= 2) return 'row-red';
+  if (rating === 3) return 'row-yellow';
+  return 'row-green';
+}
+
+function renderTable() {
+  var all      = getEntries();
+  var filtered = getFilteredEntries();
+  filtered.sort(function(a, b) { return b.timestamp - a.timestamp; });
+
+  var countEl = document.getElementById('count-label');
+  var container = document.getElementById('table-container');
+
+  countEl.textContent = 'Đang hiển thị ' + filtered.length + ' / ' + all.length + ' phản hồi';
+
+  if (all.length === 0) {
+    container.innerHTML = '<p class="text-gray-500 mt-8 text-center">Chưa có phản hồi nào.</p>';
+    return;
+  }
+
+  if (filtered.length === 0) {
+    container.innerHTML = '<p class="text-gray-500 mt-8 text-center">Không có phản hồi phù hợp với bộ lọc.</p>';
+    return;
+  }
+
+  var rows = filtered.map(function(e) {
+    return '<tr class="' + sentimentClass(e.rating) + '">' +
+      '<td class="px-3 py-2 text-sm whitespace-nowrap">' + formatDate(e.timestamp) + '</td>' +
+      '<td class="px-3 py-2 text-sm">' + e.location + '</td>' +
+      '<td class="px-3 py-2 text-sm whitespace-nowrap">' + starsHtml(e.rating) + '</td>' +
+      '<td class="px-3 py-2 text-sm">' + (e.name || '<span class="text-gray-400">—</span>') + '</td>' +
+      '<td class="px-3 py-2 text-sm">' + e.comment + '</td>' +
+    '</tr>';
+  }).join('');
+
+  container.innerHTML =
+    '<table class="w-full border-collapse text-left">' +
+      '<thead>' +
+        '<tr style="background-color: var(--coffee-dark); color: #fff;">' +
+          '<th class="px-3 py-2 text-sm font-semibold">Ngày</th>' +
+          '<th class="px-3 py-2 text-sm font-semibold">Địa điểm</th>' +
+          '<th class="px-3 py-2 text-sm font-semibold">Đánh giá</th>' +
+          '<th class="px-3 py-2 text-sm font-semibold">Tên</th>' +
+          '<th class="px-3 py-2 text-sm font-semibold">Ý kiến</th>' +
+        '</tr>' +
+      '</thead>' +
+      '<tbody>' + rows + '</tbody>' +
+    '</table>';
+}
+
+function initAdmin() {
+  renderTable();
+
+  ['filter-location', 'filter-rating', 'filter-from', 'filter-to'].forEach(function(id) {
+    document.getElementById(id).addEventListener('change', renderTable);
+  });
+
+  document.getElementById('btn-export').addEventListener('click', function() {
+    var rows = getFilteredEntries();
+    rows.sort(function(a, b) { return b.timestamp - a.timestamp; });
+    if (!rows.length) {
+      alert('Không có dữ liệu để xuất.');
+      return;
+    }
+    var csv  = buildCSV(rows);
+    var blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+    var url  = URL.createObjectURL(blob);
+    var a    = document.createElement('a');
+    var today = new Date();
+    var dateStr = today.getFullYear() + '-' +
+      String(today.getMonth() + 1).padStart(2, '0') + '-' +
+      String(today.getDate()).padStart(2, '0');
+    a.href     = url;
+    a.download = 'feedback-export-' + dateStr + '.csv';
+    a.click();
+    URL.revokeObjectURL(url);
+  });
+}

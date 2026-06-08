@@ -10,12 +10,54 @@
 <body>
   <div id="nav"></div>
   <div class="admin-layout">
-    <aside class="admin-sidebar" id="sidebar"></aside>
-    <main class="admin-main" id="main-content"></main>
+    <aside class="admin-sidebar">
+      <div>
+        <p class="filter-label">Địa điểm</p>
+        <select id="filter-location" class="w-full border rounded px-2 py-1 text-sm" style="border-color: var(--border);">
+          <option value="">Tất cả địa điểm</option>
+          <option value="District 1">District 1</option>
+          <option value="District 3">District 3</option>
+          <option value="Thao Dien">Thao Dien</option>
+        </select>
+      </div>
+
+      <div>
+        <p class="filter-label">Đánh giá tối thiểu</p>
+        <select id="filter-rating" class="w-full border rounded px-2 py-1 text-sm" style="border-color: var(--border);">
+          <option value="1">1 ★</option>
+          <option value="2">2 ★</option>
+          <option value="3">3 ★</option>
+          <option value="4">4 ★</option>
+          <option value="5">5 ★</option>
+        </select>
+      </div>
+
+      <div>
+        <p class="filter-label">Từ ngày</p>
+        <input id="filter-from" type="date" class="w-full border rounded px-2 py-1 text-sm" style="border-color: var(--border);">
+      </div>
+
+      <div>
+        <p class="filter-label">Đến ngày</p>
+        <input id="filter-to" type="date" class="w-full border rounded px-2 py-1 text-sm" style="border-color: var(--border);">
+      </div>
+
+      <button id="btn-export"
+        class="w-full mt-auto py-2 rounded text-white text-sm font-semibold transition-opacity hover:opacity-90"
+        style="background-color: var(--coffee-mid);">
+        Xuất CSV
+      </button>
+    </aside>
+
+    <main class="admin-main">
+      <p id="count-label" class="text-sm mb-3" style="color: var(--coffee-dark);"></p>
+      <div id="table-container"></div>
+    </main>
   </div>
   <script src="../shared/app.js"></script>
   <script>
     document.getElementById('nav').innerHTML = NAV_HTML('admin');
+    initAdmin();
   </script>
 </body>
 </html>
