@@ -1,0 +1,103 @@
+:root {
+  --coffee-dark: #7c3f1e;
+  --coffee-mid: #c8793a;
+  --coffee-light: #f5d79e;
+  --cream: #fdf6ec;
+  --border: #e8c99a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--cream);
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  margin: 0;
+  min-height: 100vh;
+}
+
+/* Navigation */
+.nav {
+  background-color: var(--coffee-dark);
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.nav-brand {
+  color: var(--coffee-light);
+  font-weight: 700;
+  font-size: 1.1rem;
+  text-decoration: none;
+}
+
+.nav-link {
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.95rem;
+  opacity: 0.85;
+  transition: opacity 0.15s;
+}
+
+.nav-link:hover {
+  opacity: 1;
+}
+
+/* Star widget */
+.stars {
+  display: flex;
+  gap: 4px;
+  font-size: 1.8rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+.star {
+  color: #d1b48c;
+  transition: color 0.1s;
+}
+
+.star.active {
+  color: var(--coffee-mid);
+}
+
+/* Admin two-column layout */
+.admin-layout {
+  display: flex;
+  gap: 0;
+  min-height: calc(100vh - 52px);
+}
+
+.admin-sidebar {
+  width: 220px;
+  min-width: 220px;
+  background: #fff;
+  border-right: 1px solid var(--border);
+  padding: 20px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.admin-main {
+  flex: 1;
+  padding: 24px;
+  overflow-x: auto;
+}
+
+/* Filter label */
+.filter-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--coffee-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 4px;
+}
+
+/* Sentiment row colors */
+.row-red    { background-color: #fee2e2; }
+.row-yellow { background-color: #fef9c3; }
+.row-green  { background-color: #dcfce7; }
