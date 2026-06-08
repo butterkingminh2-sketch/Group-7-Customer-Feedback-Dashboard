@@ -51,3 +51,79 @@ function NAV_HTML(active) {
     '<a href="../pages/admin.html"  class="nav-link' + (active === 'admin'  ? ' font-bold underline' : '') + '">Quản Trị</a>' +
     '</nav>';
 }
+
+function initSubmit() {
+  var selectedRating = 0;
+  var stars = document.querySelectorAll('#star-widget .star');
+
+  // Star hover and click
+  stars.forEach(function(star) {
+    star.addEventListener('mouseover', function() {
+      var val = parseInt(star.getAttribute('data-value'));
+      stars.forEach(function(s) {
+        s.classList.toggle('active', parseInt(s.getAttribute('data-value')) <= val);
+      });
+    });
+
+    star.addEventListener('mouseout', function() {
+      stars.forEach(function(s) {
+        s.classList.toggle('active', parseInt(s.getAttribute('data-value')) <= selectedRating);
+      });
+    });
+
+    star.addEventListener('click', function() {
+      selectedRating = parseInt(star.getAttribute('data-value'));
+      stars.forEach(function(s) {
+        s.classList.toggle('active', parseInt(s.getAttribute('data-value')) <= selectedRating);
+      });
+      document.getElementById('error-rating').classList.add('hidden');
+    });
+  });
+
+  // Clear comment error on input
+  document.getElementById('input-comment').addEventListener('input', function() {
+    if (this.value.trim()) {
+      document.getElementById('error-comment').classList.add('hidden');
+    }
+  });
+
+  // Form submit
+  document.getElementById('feedback-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    var valid = true;
+
+    if (!selectedRating) {
+      document.getElementById('error-rating').classList.remove('hidden');
+      valid = false;
+    }
+
+    var comment = document.getElementById('input-comment').value.trim();
+    if (!comment) {
+      document.getElementById('error-comment').classList.remove('hidden');
+      valid = false;
+    }
+
+    if (!valid) return;
+
+    var entry = {
+      id:        Date.now().toString(),
+      timestamp: Date.now(),
+      name:      document.getElementById('input-name').value.trim(),
+      location:  document.getElementById('input-location').value,
+      rating:    selectedRating,
+      comment:   comment
+    };
+
+    saveEntry(entry);
+
+    // Reset form
+    document.getElementById('feedback-form').reset();
+    selectedRating = 0;
+    stars.forEach(function(s) { s.classList.remove('active'); });
+
+    // Success banner
+    var banner = document.getElementById('success-banner');
+    banner.classList.remove('hidden');
+    setTimeout(function() { banner.classList.add('hidden'); }, 3000);
+  });
+}
