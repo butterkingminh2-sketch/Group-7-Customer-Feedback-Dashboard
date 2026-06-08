@@ -38,7 +38,8 @@ function buildCSV(rows) {
   var lines = rows.map(function(e) {
     var comment = '"' + (e.comment || '').replace(/"/g, '""') + '"';
     var name    = '"' + (e.name    || '').replace(/"/g, '""') + '"';
-    return [formatDate(e.timestamp), e.location, e.rating, name, comment].join(',');
+    var location = '"' + (e.location || '').replace(/"/g, '""') + '"';
+    return [formatDate(e.timestamp), location, e.rating, name, comment].join(',');
   });
   return BOM + header + lines.join('\n');
 }
