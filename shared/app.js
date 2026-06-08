@@ -174,13 +174,17 @@ function renderTable() {
     return;
   }
 
+  function esc(s) {
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+
   var rows = filtered.map(function(e) {
     return '<tr class="' + sentimentClass(e.rating) + '">' +
       '<td class="px-3 py-2 text-sm whitespace-nowrap">' + formatDate(e.timestamp) + '</td>' +
-      '<td class="px-3 py-2 text-sm">' + e.location + '</td>' +
+      '<td class="px-3 py-2 text-sm">' + esc(e.location) + '</td>' +
       '<td class="px-3 py-2 text-sm whitespace-nowrap">' + starsHtml(e.rating) + '</td>' +
-      '<td class="px-3 py-2 text-sm">' + (e.name || '<span class="text-gray-400">—</span>') + '</td>' +
-      '<td class="px-3 py-2 text-sm">' + e.comment + '</td>' +
+      '<td class="px-3 py-2 text-sm">' + (e.name ? esc(e.name) : '<span class="text-gray-400">—</span>') + '</td>' +
+      '<td class="px-3 py-2 text-sm">' + esc(e.comment) + '</td>' +
     '</tr>';
   }).join('');
 
